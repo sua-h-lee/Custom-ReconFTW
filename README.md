@@ -15,18 +15,53 @@ katana (크롤링) ──┘
 ## 필요한 도구
 ffuf, katana, gowitness, arjun, anew, jq, python3, Google Chrome
 
+### macOS
 ```bash
-# macOS (Go 설치 필요)
+# Go 설치 필요
 brew install ffuf jq
 go install github.com/projectdiscovery/katana/cmd/katana@latest
 go install github.com/sensepost/gowitness@latest
 go install github.com/tomnomnom/anew@latest
 pipx install arjun
 ```
-Chrome 경로가 다르면 `reconftw.cfg`의 `CHROME_BIN`을 수정하세요.
+
+### Windows (WSL2)
+bash 스크립트라서 Windows에서 바로 실행되지 않습니다. **WSL2(Ubuntu)** 안에서 실행하세요.
+
+1. PowerShell(관리자)에서 WSL 설치 후 재부팅
+   ```powershell
+   wsl --install
+   ```
+2. Ubuntu 터미널에서 도구 설치
+   ```bash
+   sudo apt update && sudo apt install -y jq python3 pipx git wget
+   # Go: https://go.dev/doc/install 의 Linux 설치 방법대로 설치
+   echo 'export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin:$HOME/.local/bin' >> ~/.bashrc && source ~/.bashrc
+
+   go install github.com/ffuf/ffuf/v2@latest
+   go install github.com/projectdiscovery/katana/cmd/katana@latest
+   go install github.com/sensepost/gowitness@latest
+   go install github.com/tomnomnom/anew@latest
+   pipx install arjun
+
+   # Chrome (WSL 안에 Linux용으로 설치)
+   wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+   sudo apt install -y ./google-chrome-stable_current_amd64.deb
+   ```
+3. `reconftw.cfg`의 Chrome 경로 변경
+   ```bash
+   CHROME_BIN="/usr/bin/google-chrome"
+   ```
+4. **WSL 안에서** 클론하세요 (`~/` 아래). Windows용 Git으로 클론하면 줄바꿈(CRLF) 때문에 스크립트가 실행되지 않습니다.
+   ```bash
+   cd ~ && git clone https://github.com/sua-h-lee/Custom-ReconFTW.git
+   ```
+
+macOS에서도 Chrome 경로가 다르면 `reconftw.cfg`의 `CHROME_BIN`을 수정하세요.
 
 ## 사용법
 ```bash
+cd Custom-ReconFTW
 ./reconftw.sh -u https://대상호스트        # 전체 실행
 ./reconftw.sh -u http://127.0.0.1:3000 -t  # 테스트 모드 (단어 600개, Arjun은 URL 5개만)
 ```
